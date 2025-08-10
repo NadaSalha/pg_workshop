@@ -1,34 +1,59 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <title>PG workshop - get users from the database</title>
+    <title>PG Workshop - Users</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="main.css">
-    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body>
-    <nav>
-        <div class="nav-wrapper">
-            <a href="#" class="brand-logo">Users</a>
+<body class="bg-pink-50 min-h-screen font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-pink-300 p-4 shadow-md">
+        <div class="max-w-6xl mx-auto flex justify-center">
+            <span class="text-white font-bold text-2xl">Users</span>
         </div>
     </nav>
-    <!-- <form class="form" action="/create-user" method="post">
-        <input type="text" name="name" value="" placeholder="name">
-        <input type="text" name="location" value="" placeholder="location">
-        <button type="submit" name="button">+ Add user</button>
-    </form> -->
-    <div class="table-container">
-        <table id="users-table">
-            <tr>
-                <th>Name</th>
-                <th>Location</th>
-            </tr>
-        </table>
+
+    <div class="max-w-3xl mx-auto p-6">
+        <!-- Form -->
+        <form class="form bg-white p-6 rounded-md shadow-sm flex flex-col sm:flex-row gap-4 mb-6"
+              action="/create-user" method="post">
+            <input type="text" name="name" placeholder="Name"
+                class="flex-1 px-4 py-2 border border-pink-200 rounded-md focus:outline-none focus:ring-2 focus:ring-pink-300">
+            <input type="text" name="location" placeholder="Location"
+                class="flex-1 px-4 py-2 border border-pink-200 rounded-md focus:outline-none focus:ring-2 focus:ring-pink-300">
+            <button type="submit" id="Add_btn"
+                class="px-6 py-2 bg-pink-400 text-white rounded-md hover:bg-pink-500 transition">
+                + Add User
+            </button>
+        </form>
+
+        <!-- Table -->
+        <div class="overflow-x-auto bg-white rounded-md shadow-sm">
+            <table class="w-full text-left border-separate border-spacing-0">
+                <thead class="bg-pink-100">
+                    <tr>
+                        <th class="px-6 py-3 font-medium text-gray-700 border-b border-pink-200">Name</th>
+                        <th class="px-6 py-3 font-medium text-gray-700 border-b border-pink-200">Location</th>
+                    </tr>
+                </thead>
+                <tbody id="users-table">
+                    <!-- Example Row -->
+                    <!--
+                    <tr class="border-b border-pink-200">
+                        <td class="px-6 py-3 border-b border-pink-200">John Doe</td>
+                        <td class="px-6 py-3 border-b border-pink-200">New York</td>
+                    </tr>
+                    -->
+                </tbody>
+            </table>
+        </div>
     </div>
-    <script type="text/javascript" src="app.js"></script>
+
+    <script src="app.js"></script>
 </body>
 
 </html>

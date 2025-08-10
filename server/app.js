@@ -4,6 +4,7 @@ const router = require("./controllers");
 
 const app = express();
 
+app.use(express.json());
 app.use(express.static(join(__dirname, "..", "public")));
 
 app.set("port", process.env.PORT || 5000);
